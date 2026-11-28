@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>IFRO - Gerar folha de ponto</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+	<link rel="stylesheet" href="style.css">
+
+	<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+	<script src="folha-de-ponto.js" defer></script>
+</head>
+
+<body>
+
+	<div class="container">
+		<header>
+			<img src="img/logo-ifro-jaru.png" alt="Logomarca do Instituto Federal de Rondônia - Campus Jaru" class="logo">
+			<h1>Gerar folha de ponto</h1>
+		</header>
+
+		<main>
+			<section class="content-section">
+				<p class="form-intro">Informe o período e os dias da semana do seu estágio. Será gerado um PDF com uma página para cada mês, com os dias sem estágio já bloqueados.</p>
+
+				<form id="form-folha" class="form-folha" novalidate>
+					<div class="form-row">
+						<div class="form-field">
+							<label for="data-inicio">Data de início do estágio</label>
+							<input type="date" id="data-inicio" name="data-inicio" required>
+						</div>
+						<div class="form-field">
+							<label for="data-fim">Data de fim do estágio</label>
+							<input type="date" id="data-fim" name="data-fim" required>
+						</div>
+					</div>
+
+					<fieldset class="form-field dias-semana">
+						<legend>Dias da semana em que você fará o estágio</legend>
+						<label><input type="checkbox" name="dias" value="1"> Segunda-feira</label>
+						<label><input type="checkbox" name="dias" value="2"> Terça-feira</label>
+						<label><input type="checkbox" name="dias" value="3"> Quarta-feira</label>
+						<label><input type="checkbox" name="dias" value="4"> Quinta-feira</label>
+						<label><input type="checkbox" name="dias" value="5"> Sexta-feira</label>
+						<label><input type="checkbox" name="dias" value="6"> Sábado</label>
+						<label><input type="checkbox" name="dias" value="0"> Domingo</label>
+					</fieldset>
+
+					<p id="form-mensagem" class="form-mensagem" role="status" aria-live="polite" hidden></p>
+
+					<button type="submit" id="btn-gerar" class="btn">
+						<i class="fa-solid fa-file-pdf"></i> Gerar e baixar PDF
+					</button>
+				</form>
+
+				<a href="index.html" class="link-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao Guia de Estágio</a>
+			</section>
+		</main>
+
+		<footer>
+			<p>&copy; 2025 Instituto Federal de Rondônia - Campus Jaru</p>
+		</footer>
+	</div>
+
+</body>
+
+</html>
